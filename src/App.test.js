@@ -1,8 +1,16 @@
 import { render, screen } from '@testing-library/react';
+
+jest.mock('axios', () => ({
+  create: () => ({
+    interceptors: { request: { use: jest.fn() } },
+    get: jest.fn(),
+    post: jest.fn(),
+  }),
+}));
+
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders login screen', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText(/simple login/i)).toBeInTheDocument();
 });
